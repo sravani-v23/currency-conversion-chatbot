@@ -2,11 +2,8 @@ from flask import Flask, request, jsonify
 import requests
 import os
 app  = Flask(__name__)
-@app.route("/", methods=["GET"])
-def home():
-    return "Currency bot webhook is running!"
+@app.route("/", methods=["POST"])
 
-@app.route("/webhook", methods=["POST"])
 def index():
     data =request.get_json()
     source_currency = data['queryResult']['parameters']['unit-currency'][0]['currency']
